@@ -18,13 +18,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       - name: Build image (${{ matrix.service }})
         run: docker build -t wordsmith-${{ matrix.service }}:local ./${{ matrix.service }}
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -33,4 +33,4 @@ jobs:
         run: |
           IMAGE=${{ env.REGISTRY_REPO }}
           docker tag wordsmith-${{ matrix.service }}:local $IMAGE:${{ matrix.service }}
-          docker push $IMAGE:${{ matrix.service }}
+          docker push $IMAGE:${{ matrix.service }} 
