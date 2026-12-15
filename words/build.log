@@ -1,0 +1,111 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 677B done
+#1 DONE 0.0s
+
+#2 [auth] library/maven:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 ...
+
+#4 [internal] load metadata for ghcr.io/graalvm/native-image-community:21-muslib
+#4 DONE 3.4s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#5 ...
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 DONE 3.5s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#5 DONE 3.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [native 1/4] FROM ghcr.io/graalvm/native-image-community:21-muslib@sha256:9c27f6de343cc74e0e20db1a682405424ef18c3431c08bdf7ccf6dc64ce5be60
+#7 resolve ghcr.io/graalvm/native-image-community:21-muslib@sha256:9c27f6de343cc74e0e20db1a682405424ef18c3431c08bdf7ccf6dc64ce5be60 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-2 1/3] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#8 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-2 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#10 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.0s done
+#10 DONE 0.0s
+
+#11 [internal] load build context
+#11 transferring context: 156B done
+#11 DONE 0.0s
+
+#12 [build 5/6] COPY src ./src
+#12 CACHED
+
+#13 [build 2/6] WORKDIR /src
+#13 CACHED
+
+#14 [native 2/4] WORKDIR /src
+#14 CACHED
+
+#15 [build 3/6] COPY pom.xml .
+#15 CACHED
+
+#16 [build 6/6] RUN mvn verify
+#16 CACHED
+
+#17 [build 4/6] RUN mvn dependency:go-offline
+#17 CACHED
+
+#18 [native 3/4] COPY --from=build /src/target/words.jar .
+#18 CACHED
+
+#19 [native 4/4] RUN native-image --no-fallback --static --libc=musl     -march=compatibility     -jar words.jar -o words
+#19 1.578 ========================================================================================================================
+#19 1.579 GraalVM Native Image: Generating 'words' (static executable)...
+#19 1.579 ========================================================================================================================
+#19 1.579 For detailed information and explanations on the build output, visit:
+#19 1.579 https://github.com/oracle/graal/blob/master/docs/reference-manual/native-image/BuildOutput.md
+#19 1.579 ------------------------------------------------------------------------------------------------------------------------
+#19 1.590 [1/8] Initializing...                                                                                    (0.0s @ 0.06GB)
+#19 1.630 
+#19 1.630 The build process encountered an unexpected error:
+#19 1.630 
+#19 1.630 > java.lang.NoClassDefFoundError: com/google/common/base/Supplier
+#19 1.631 
+#19 1.631 Please inspect the generated error report at:
+#19 1.631 /src/svm_err_b_20261214T123300.970_pid51.md
+#19 1.631 
+#19 1.631 If you are unable to resolve this problem, please file an issue with the error report at:
+#19 1.631 https://graalvm.org/support
+#19 ERROR: process "/bin/sh -c native-image --no-fallback --static --libc=musl     -march=compatibility     -jar words.jar -o words" did not complete successfully: exit code: 1
+------
+ > [native 4/4] RUN native-image --no-fallback --static --libc=musl     -march=compatibility     -jar words.jar -o words:
+1.630 
+1.630 The build process encountered an unexpected error:
+1.630 
+1.630 > java.lang.NoClassDefFoundError: com/google/common/base/Supplier
+1.631 
+1.631 Please inspect the generated error report at:
+1.631 /src/svm_err_b_20261214T123300.970_pid51.md
+1.631 
+1.631 If you are unable to resolve this problem, please file an issue with the error report at:
+1.631 https://graalvm.org/support
+------
+Dockerfile:13
+--------------------
+  12 |     COPY --from=build /src/target/words.jar .
+  13 | >>> RUN native-image --no-fallback --static --libc=musl \
+  14 | >>>     -march=compatibility \
+  15 | >>>     -jar words.jar -o words
+  16 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c native-image --no-fallback --static --libc=musl     -march=compatibility     -jar words.jar -o words" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/o0hysb7dtiayvp6j6mxiq3ai2

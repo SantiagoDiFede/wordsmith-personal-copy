@@ -1,0 +1,11 @@
+services:
+  db:
+    build: ./db
+  words:
+    build: ./words
+  web:
+    build: ./web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - ./web/static:/app/static:ro
