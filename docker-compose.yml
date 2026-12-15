@@ -1,10 +1,10 @@
 services:
   db:
-    build: ./db
+    image: <your-dockerhub-username>/wordsmith:db
   words:
-    build: ./words
+    image: <your-dockerhub-username>/wordsmith:words
   web:
-    build: ./web
+    image: <your-dockerhub-username>/wordsmith:web
     ports:
       - "${WEB_PORT:-8080}:80"
     volumes:
